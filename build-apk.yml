@@ -15,6 +15,21 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
+      - name: Prepare Godot project paths
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p scenes scripts
+          cp world.tscn scenes/world.tscn
+          cp world.gd scripts/world.gd
+
+      - name: Install required Linux utilities
+        shell: bash
+        run: |
+          set -euxo pipefail
+          apt-get update
+          apt-get install -y --no-install-recommends curl unzip ca-certificates
+
       - name: Configure Android SDK, Java and Godot export templates
         shell: bash
         run: |
