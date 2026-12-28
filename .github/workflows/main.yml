@@ -15,6 +15,13 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
+      - name: Install required Linux utilities
+        shell: bash
+        run: |
+          set -euxo pipefail
+          apt-get update
+          apt-get install -y --no-install-recommends curl unzip ca-certificates
+
       - name: Configure Android SDK, Java and Godot export templates
         shell: bash
         run: |
